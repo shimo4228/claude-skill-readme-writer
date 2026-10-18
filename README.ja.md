@@ -80,7 +80,7 @@ MIT
 
 1. `scripts/readme_evidence.py`（標準ライブラリだけ）が、判定ではなく証拠を JSON で出します。第一画面の長さと新語、内部への参照、造語の候補、畳んだ節（details）の中身、前後に文の無い図、切れたリンクとページ内リンク切れ、内部史の行、生の数値、AI の文章に出がちな決まり文句（slop 語）、日本語の文末、README の字数です。
 2. `scripts/readme_render.py`（任意。GitHub CLI と Playwright）が、GitHub 自身の Markdown API で描き、github-markdown-css の写し（GitHub の見た目の近似）を当てて README の列幅に収め、パソコンとスマホの幅、明るい表示と暗い表示の描画、見出しの位置、最初の 1 画面の境目、はみ出す要素を出します。
-3. 任意で、人に試してもらうことが目的の改稿では、repo の訪問者の背景を持たせた 3 体の AI の訪問者役が README を読み、どこでやめたか、試すか、何が止めたかを答えます（[references/visitor-read.md](skills/readme-writer/references/visitor-read.md)）。
+3. 任意で、人に試してもらうことが目的の改稿では、repo の訪問者の背景を持たせた 3 体の AI の訪問者役が README を読み、どこでやめたか、試すか、何が止めたかを答えます（skill [persona-read-loop](https://github.com/shimo4228/persona-read-loop/blob/main/skills/persona-read-loop/presets/readme.md) の readme preset。別に入れる）。
 4. `readme-judge` agent（`agents/` に同梱）が、全言語版を証拠と描画と一緒に 1 回読み、固定のチェックリストに引用付きで答え、記述を repo のコードと照らし、自分の指摘を反証にかけ、点数ではなく名前のついた判定を 1 つ返します。Publishable、Fix（文単位の直し）、Rewrite のどれかです。改稿では、草稿の判定、その判定が Fix のときだけ再判定、凍結した本文への最終判定（これで結論を決めます。改稿前のページを描画してあれば前後比較つき）、最終判定が Fix のときだけもう 1 回の再判定の順に回します。
 5. 改稿を頼んだ人が結果を通読します。その通読で見つかった指摘の数を、判定 agent の本当の誤り率として記録します。
 

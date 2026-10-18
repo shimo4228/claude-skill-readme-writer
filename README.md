@@ -153,8 +153,8 @@ concrete example, and pointers to deeper documents.
    and reports screenshots, heading positions, the fold and overflowing elements.
 3. Optional, for rewrites meant to get people to try a project: three simulated first-time visitors
    (AI readers, each given the background of a likely visitor to the repository) read the README cold and report where they stopped, whether they would try it, and
-   what pushed them away ([references/visitor-read.md](skills/readme-writer/references/visitor-read.md),
-   in Japanese).
+   what pushed them away (the readme preset of the [persona-read-loop](https://github.com/shimo4228/persona-read-loop/blob/main/skills/persona-read-loop/presets/readme.md) skill;
+   install it alongside).
 4. The `readme-judge` agent (bundled in `agents/`) reads every language version once with the evidence
    and screenshots, answers a fixed checklist with quoted evidence, checks each claim against the
    repository's code, tries to refute its own findings, and returns one named verdict rather than a
