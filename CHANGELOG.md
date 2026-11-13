@@ -22,6 +22,7 @@ All notable changes to this project will be documented in this file.
   stopped the sentence-level arm.
 
 ### Changed
+- The tagline eval hands the author a record of cutoffs, settled pairs and splits instead of a recommendation; reader models and repetition counts left the body. The judge agent and the checklist no longer fix the number of questions.
 - Layout: the visible text serves people (what the project is, then whatever stands between the reader
   and a first run); the LLM-read information floor moves to a collapsed section at the end of the
   README. The judge asks for docs/ once the raw README passes about 15,000 characters.
